@@ -45,7 +45,7 @@
     .nav-links a { font-size: .88rem; font-weight: 700; text-decoration: none; }
     .nav-links a:hover, .text-link:hover { color: var(--blue); }
 
-    .hero { display: grid; min-height: 35rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3.6rem, 7vw, 6rem); }
+    .hero { display: grid; min-height: 25rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 5.1vw, 4.3rem); }
     .eyebrow { display: flex; align-items: center; gap: .55rem; color: var(--deep-blue); font: 500 .76rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .055em; }
     .eyebrow::before { content: ''; width: .52rem; height: .52rem; background: var(--blue); border-radius: 50%; }
     h1 { margin-top: 1.05rem; font: 800 clamp(3.45rem, 6.55vw, 6.2rem)/.91 var(--display); letter-spacing: -.065em; }
@@ -57,16 +57,15 @@
     .button-primary { border-color: var(--blue); background: var(--blue); color: white; }
     .button-primary:hover { border-color: var(--deep-blue); background: var(--deep-blue); }
 
-    .stack-art { isolation: isolate; position: relative; display: grid; align-content: end; min-height: 25.5rem; overflow: hidden; padding: 1.45rem; border-radius: 1.25rem; background: #274ce8; color: white; }
-    .stack-art::before { content: ''; z-index: -1; position: absolute; inset: 0; background-image: radial-gradient(#ffffff6b 1px, transparent 1px); background-size: 15px 15px; mask-image: linear-gradient(#000, transparent 87%); }
-    .orb { position: absolute; top: -23%; right: -17%; z-index: -1; width: 90%; aspect-ratio: 1; border-radius: 50%; border: 1px solid #cce2ff6b; background: radial-gradient(circle, #c3d9ff, #5f7dff 35%, #3154ee 68%); box-shadow: 0 0 0 1.65rem #c3d9ff25, 0 0 0 3.25rem #c3d9ff16; }
-    .stack-art h2 { align-self: end; margin: 0 0 .8rem; color: white; font: 500 .76rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
-    .stack-list { display: grid; gap: .6rem; margin: 0; }
-    .stack-row { position: relative; padding: .66rem .75rem .66rem 3.86rem; border-radius: .68rem; background: var(--white); color: var(--ink); }
-    .stack-icon { position: absolute; top: 50%; left: .75rem; transform: translateY(-50%); display: grid; place-items: center; width: 2.45rem; height: 2.45rem; border-radius: .42rem; background: var(--lime); color: #1b2924; font: 500 .8rem/1 var(--mono); }
-    .stack-row + .stack-row .stack-icon { background: #e9edff; color: var(--deep-blue); }
-    .stack-row dt { font: 800 1rem/1.15 var(--display); }
-    .stack-row dd { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+    .code-card { min-width: 0; overflow: hidden; margin: 0; border: 1px solid #314266; border-radius: 1.04rem; background: #172038; color: #ecf0fc; box-shadow: 0 1.2rem 3rem #17203826; }
+    .code-card figcaption { display: flex; align-items: center; justify-content: space-between; gap: .65rem; padding: .8rem 1rem; border-bottom: 1px solid #384768; background: #202d49; font: 500 .75rem/1.2 var(--mono); }
+    .code-label { color: #bdc8e1; font-weight: 400; }
+    .code-card pre { overflow-x: auto; margin: 0; padding: clamp(.83rem, 2.5vw, 1.25rem); font: 400 clamp(.72rem, 1.15vw, .85rem)/1.6 var(--mono); tab-size: 2; }
+    .code-card code { font: inherit; }
+    .code-card .keyword { color: #b0bfff; }
+    .code-card .string { color: var(--lime); }
+    .code-card .type { color: #8fddf1; }
+    .code-stack { display: flex; align-items: center; flex-wrap: wrap; gap: .38rem .72rem; padding: .88rem 1rem; border-top: 1px solid #384768; color: #c4cee4; font: 400 .72rem/1.4 var(--mono); }
 
     .section { border-top: 1px solid var(--line); padding-block: clamp(3rem, 6vw, 5.25rem); }
     .section-head { margin-bottom: 1.45rem; }
@@ -87,6 +86,10 @@
     .tags { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .82rem 0 0; list-style: none; }
     .tags li { padding: .3rem .53rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--white); color: var(--muted); font: 400 .73rem/1.25 var(--mono); }
     .card-featured .tags li { border-color: #cbd4f5; color: var(--deep-blue); }
+    .tags .core-skill { border-color: #b8c5ff; background: #e4eaff; color: var(--deep-blue); font-weight: 500; }
+    .project { overflow: hidden; padding: 0; }
+    .project-image { display: block; width: 100%; aspect-ratio: 1.9; object-fit: cover; object-position: top; background: #172038; border-bottom: 1px solid var(--line); }
+    .project-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; width: 100%; padding: clamp(1.05rem, 3vw, 1.45rem); }
     .project p { margin-block: .55rem .85rem; }
     .text-link { display: inline-block; margin-top: auto; font-size: .86rem; font-weight: 800; }
 
@@ -100,8 +103,6 @@
 
     @media (max-width: 55rem) {
       .hero { grid-template-columns: 1fr; gap: 1.55rem; min-height: 0; }
-      .stack-art { min-height: 18rem; }
-      .orb { max-width: 22rem; right: -4%; top: -65%; }
     }
     @media (max-width: 41rem) {
       .wrap { width: calc(100% - 2rem); }
@@ -111,7 +112,6 @@
       .hero { padding-block: 2.65rem; }
       h1 { font-size: clamp(2.8rem, 10.5vw, 4.45rem); }
       .grid, .entry { grid-template-columns: 1fr; }
-      .stack-art { min-height: 16.5rem; padding: .9rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -145,18 +145,20 @@
           <a class="button" href="https://www.linkedin.com/in/bondiladithya/">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <aside class="stack-art" aria-labelledby="stack-title">
-        <div class="orb" aria-hidden="true"></div>
-        <h2 id="stack-title">Core stack</h2>
-        <dl class="stack-list">
-          <div class="stack-row">
-            <dt><span class="stack-icon" aria-hidden="true">TS</span>TypeScript</dt><dd>NestJS, Effect, React &amp; Next.js</dd>
-          </div>
-          <div class="stack-row">
-            <dt><span class="stack-icon" aria-hidden="true">J</span>Java</dt><dd>Spring Boot, REST APIs &amp; MySQL</dd>
-          </div>
-        </dl>
-      </aside>
+      <figure class="code-card">
+        <figcaption>
+          <span>open-tasks.ts</span>
+          <span class="code-label">TypeScript example</span>
+        </figcaption>
+        <pre tabindex="0" aria-label="TypeScript example for filtering open tasks"><code><span class="keyword">type</span> <span class="type">Task</span> = {
+  id: <span class="type">string</span>;
+  status: <span class="string">"open"</span> | <span class="string">"done"</span>;
+};
+
+<span class="keyword">const</span> openTasks = (tasks: <span class="type">Task</span>[]) =&gt;
+  tasks.filter(task =&gt; task.status === <span class="string">"open"</span>);</code></pre>
+        <div class="code-stack">TypeScript · NestJS <span aria-hidden="true">/</span> Java · Spring Boot</div>
+      </figure>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
@@ -199,11 +201,11 @@
       <div class="grid">
         <article class="card card-featured">
           <h3>TypeScript &amp; web development</h3>
-          <ul class="tags"><li>TypeScript</li><li>NestJS</li><li>Effect</li><li>React</li><li>Next.js</li><li>SolidJS</li><li>Payload CMS</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>GSAP</li></ul>
+          <ul class="tags"><li class="core-skill">TypeScript</li><li class="core-skill">NestJS</li><li>Effect</li><li>React</li><li>Next.js</li><li>SolidJS</li><li>Payload CMS</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>GSAP</li></ul>
         </article>
         <article class="card">
           <h3>Java, Python &amp; APIs</h3>
-          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Spring Data JPA</li><li>Spring Security</li><li>RESTful APIs</li><li>Python</li><li>FastAPI</li><li>LiveKit / WebRTC</li></ul>
+          <ul class="tags"><li class="core-skill">Java</li><li class="core-skill">Spring Boot</li><li>Spring Data JPA</li><li>Spring Security</li><li>RESTful APIs</li><li>Python</li><li>FastAPI</li><li>LiveKit / WebRTC</li></ul>
         </article>
         <article class="card">
           <h3>Databases &amp; deployment</h3>
@@ -222,14 +224,20 @@
       </header>
       <div class="grid">
         <article class="card project">
-          <h3>Food Management Platform</h3>
-          <p>Manages customers, inventory, and orders using Spring Boot, Thymeleaf, and MySQL.</p>
-          <a class="text-link" href="https://github.com/BondilAdithyaSingh/Food_Management_website" aria-label="View Food Management Platform source">View source <span aria-hidden="true">↗</span></a>
+          <img class="project-image" src="./food-management-preview.webp" alt="Food catalog with dish photos, prices, and order buttons" loading="lazy" decoding="async">
+          <div class="project-body">
+            <h3>Food Management Platform</h3>
+            <p>Manages customers, inventory, and orders using Spring Boot, Thymeleaf, and MySQL.</p>
+            <a class="text-link" href="https://github.com/BondilAdithyaSingh/Food_Management_website" aria-label="View Food Management Platform source">View source <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
         <article class="card project">
-          <h3>Resume Analyzer</h3>
-          <p>Reviews resumes and suggests improvements using Spring Boot and Gemini.</p>
-          <a class="text-link" href="https://github.com/BondilAdithyaSingh/Resume_analyzer" aria-label="View Resume Analyzer source">View source <span aria-hidden="true">↗</span></a>
+          <img class="project-image" src="./resume-analyzer-preview.webp" alt="Resume analysis report with two scores and written suggestions" loading="lazy" decoding="async">
+          <div class="project-body">
+            <h3>Resume Analyzer</h3>
+            <p>Reviews resumes and suggests improvements using Spring Boot and Gemini. The preview uses sample data.</p>
+            <a class="text-link" href="https://github.com/BondilAdithyaSingh/Resume_analyzer" aria-label="View Resume Analyzer source">View source <span aria-hidden="true">↗</span></a>
+          </div>
         </article>
       </div>
     </section>
