@@ -88,6 +88,8 @@
     .card-featured .tags li { border-color: #cbd4f5; color: var(--deep-blue); }
     .tags .core-skill { border-color: #b8c5ff; background: #e4eaff; color: var(--deep-blue); font-weight: 500; }
     .project { overflow: hidden; padding: 0; }
+    .project-featured { grid-column: 1 / -1; }
+    .project-featured .button { margin-top: 1rem; }
     .project-image { display: block; width: 100%; aspect-ratio: 1.9; object-fit: cover; object-position: top; background: #172038; border-bottom: 1px solid var(--line); }
     .project-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; width: 100%; padding: clamp(1.05rem, 3vw, 1.45rem); }
     .project p { margin-block: .55rem .85rem; }
@@ -127,7 +129,7 @@
       <ul class="nav-links">
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#work">GitHub work</a></li>
+        <li><a href="#work">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -220,9 +222,17 @@
 
     <section class="section" id="work" aria-labelledby="work-title">
       <header class="section-head">
-        <h2 id="work-title">GitHub work</h2>
+        <h2 id="work-title">Projects</h2>
       </header>
       <div class="grid">
+        <article class="card project card-featured project-featured">
+          <div class="project-body">
+            <h3>Job Search Assistant</h3>
+            <p>A personal project that matches resume evidence to role requirements and exports a Word draft. The Codex skill uses the same review workflow to prepare applications.</p>
+            <ul class="tags"><li>Codex</li><li>JavaScript</li><li>Node.js</li><li>DOCX</li></ul>
+            <a class="button button-primary" href="./job-search-assistant/">Try the live demo</a>
+          </div>
+        </article>
         <article class="card project">
           <img class="project-image" src="./food-management-preview.webp" alt="Food catalog with dish photos, prices, and order buttons" loading="lazy" decoding="async">
           <div class="project-body">
