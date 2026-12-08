@@ -88,7 +88,9 @@
     .card-featured .tags li { border-color: #cbd4f5; color: var(--deep-blue); }
     .tags .core-skill { border-color: #b8c5ff; background: #e4eaff; color: var(--deep-blue); font-weight: 500; }
     .project { overflow: hidden; padding: 0; }
-    .project-featured { grid-column: 1 / -1; }
+    .project-featured { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+    .project-featured .project-body { justify-content: center; }
+    .project-featured .project-image { height: 100%; border-bottom: 0; border-left: 1px solid var(--line); object-position: center; }
     .project-featured .button { margin-top: 1rem; }
     .project-image { display: block; width: 100%; aspect-ratio: 1.9; object-fit: cover; object-position: top; background: #172038; border-bottom: 1px solid var(--line); }
     .project-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; width: 100%; padding: clamp(1.05rem, 3vw, 1.45rem); }
@@ -113,7 +115,8 @@
       .nav-links a { font-size: .78rem; }
       .hero { padding-block: 2.65rem; }
       h1 { font-size: clamp(2.8rem, 10.5vw, 4.45rem); }
-      .grid, .entry { grid-template-columns: 1fr; }
+      .grid, .entry, .project-featured { grid-template-columns: 1fr; }
+      .project-featured .project-image { height: auto; border-left: 0; border-top: 1px solid var(--line); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -232,6 +235,7 @@
             <ul class="tags" aria-label="Technology stack"><li>TypeScript</li><li>Next.js</li><li>NestJS</li><li>PostgreSQL</li><li>Prisma</li><li>BullMQ</li><li>Vercel</li></ul>
             <a class="button button-primary" href="https://statusrook.vercel.app/">Visit StatusRook</a>
           </div>
+          <img class="project-image" src="./statusrook-preview.jpg" width="1280" height="720" alt="StatusRook’s public sign-in screen with a website and API monitoring overview" loading="lazy" decoding="async">
         </article>
         <article class="card project">
           <img class="project-image" src="./food-management-preview.webp" alt="Food catalog with dish photos, prices, and order buttons" loading="lazy" decoding="async">
