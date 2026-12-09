@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Bondil Adithya Singh, Junior Software Developer focused on TypeScript, NestJS, Java, and Spring Boot.">
-  <meta name="theme-color" content="#f7f6f1">
+  <meta name="theme-color" content="#f5f0e5">
   <title>Bondil Adithya Singh | Software Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -178,6 +178,7 @@
     }
   </style>
   <link rel="stylesheet" href="./interactions.css">
+  <link rel="stylesheet" href="./editorial.css">
   <script src="./interactions.js" defer></script>
 </head>
 <body>
@@ -186,9 +187,9 @@
     <nav class="wrap nav" aria-label="Main navigation">
       <a class="brand" href="#home"><span class="monogram" aria-hidden="true">BS</span> Bondil Adithya Singh</a>
       <ul class="nav-links">
+        <li><a href="#work">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#work">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -197,34 +198,89 @@
 
   <main id="home" class="wrap">
     <section class="hero" aria-labelledby="name">
-      <div>
-        <p class="eyebrow">Junior Software Developer</p>
+      <div class="hero-masthead">
+        <p class="masthead-role">Junior Software Developer</p>
         <h1 id="name">Bondil <span>Adithya Singh</span></h1>
-        <p class="intro">I build web applications and backend services with TypeScript. I also develop Java and Spring Boot REST APIs and test end-to-end workflows with Playwright.</p>
-        <div class="actions">
-          <a class="button button-primary" href="#experience">View experience <span aria-hidden="true">↓</span></a>
-          <a class="button" href="https://github.com/BondilAdithyaSingh">GitHub <span aria-hidden="true">↗</span></a>
-          <a class="button" href="https://www.linkedin.com/in/bondiladithya/">LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
       </div>
-      <figure class="code-card" aria-labelledby="monitor-title">
-        <figcaption>
-          <span id="monitor-title">monitor.ts</span>
-          <span class="code-label">API status simulator</span>
-        </figcaption>
-        <pre tabindex="0" aria-label="TypeScript example for checking an HTTP response"><code><span class="keyword">function</span> checkStatus(code: <span class="type">number</span>) {
+      <div class="hero-details">
+        <div>
+          <p class="intro">I build web applications and backend services with TypeScript, develop REST APIs with Java and Spring Boot, and test user workflows with Playwright.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#work">View projects</a>
+            <a class="button" href="https://github.com/BondilAdithyaSingh">GitHub</a>
+          </div>
+        </div>
+        <figure class="code-card" aria-labelledby="monitor-title">
+          <figcaption>
+            <span id="monitor-title">monitor.ts</span>
+            <span class="code-label">API status simulator</span>
+          </figcaption>
+          <pre tabindex="0" aria-label="TypeScript example for checking an HTTP response"><code><span class="keyword">function</span> checkStatus(code: <span class="type">number</span>) {
   <span class="keyword">return</span> code === <span class="type">200</span>
     ? <span class="string">"Operational"</span>
     : <span class="string">"Outage"</span>;
 }</code></pre>
-        <div class="monitor-panel" hidden>
-          <div class="monitor-controls" role="group" aria-label="Simulate an HTTP response">
-            <button type="button" data-status-code="200" aria-pressed="true">HTTP 200</button>
-            <button type="button" data-status-code="503" aria-pressed="false">HTTP 503</button>
+          <div class="monitor-panel" hidden>
+            <div class="monitor-controls" role="group" aria-label="Simulate an HTTP response">
+              <button type="button" data-status-code="200" aria-pressed="true">HTTP 200</button>
+              <button type="button" data-status-code="503" aria-pressed="false">HTTP 503</button>
+            </div>
+            <output class="monitor-result" id="monitor-result" data-state="up">Operational</output>
           </div>
-          <output class="monitor-result" id="monitor-result" data-state="up">Operational</output>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <header class="section-head work-heading">
+        <h2 id="work-title">Projects</h2>
+        <div class="rail-controls" hidden>
+          <button type="button" class="button" data-direction="back" aria-controls="project-gallery">Back</button>
+          <button type="button" class="button" data-direction="next" aria-controls="project-gallery">Next</button>
         </div>
-      </figure>
+      </header>
+      <div class="gallery" id="project-gallery" tabindex="0" aria-label="Scrollable project gallery">
+        <article class="project project-featured" aria-labelledby="statusrook-project">
+          <div class="project-body">
+            <h3 id="statusrook-project">StatusRook</h3>
+            <p>Monitors websites and APIs, tracks uptime and response times, and emails teams when endpoints go down. Teams can publish status pages for customers.</p>
+            <ul class="tags" aria-label="Technology stack"><li>TypeScript</li><li>Next.js</li><li>NestJS</li><li>PostgreSQL</li><li>Prisma</li><li>BullMQ</li><li>Vercel</li></ul>
+            <a class="button button-primary" href="https://statusrook.vercel.app/">Visit StatusRook</a>
+          </div>
+          <figure class="project-preview">
+            <a class="preview-link" href="./statusrook-preview.jpg" aria-label="Enlarge StatusRook screenshot">
+              <img class="project-image" src="./statusrook-preview.jpg" width="1280" height="720" alt="StatusRook’s public sign-in screen with a website and API monitoring overview" loading="lazy" decoding="async">
+              <span class="preview-action" aria-hidden="true">Enlarge <span class="expand-icon"></span></span>
+            </a>
+          </figure>
+        </article>
+        <article class="project" aria-labelledby="food-project">
+          <figure class="project-preview">
+            <a class="preview-link" href="./food-management-preview.webp" aria-label="Enlarge Food Management Platform screenshot">
+              <img class="project-image" src="./food-management-preview.webp" width="1100" height="619" alt="Food catalog with dish photos, prices, and order buttons" loading="lazy" decoding="async">
+              <span class="preview-action" aria-hidden="true">Enlarge <span class="expand-icon"></span></span>
+            </a>
+          </figure>
+          <div class="project-body">
+            <h3 id="food-project">Food Management Platform</h3>
+            <p>Manages customers, inventory, and orders using Spring Boot, Thymeleaf, and MySQL.</p>
+            <a class="text-link" href="https://github.com/BondilAdithyaSingh/Food_Management_website" aria-label="View Food Management Platform source">View source</a>
+          </div>
+        </article>
+        <article class="project" aria-labelledby="resume-project">
+          <figure class="project-preview">
+            <a class="preview-link" href="./resume-analyzer-preview.webp" aria-label="Enlarge Resume Analyzer screenshot">
+              <img class="project-image" src="./resume-analyzer-preview.webp" width="1100" height="619" alt="Resume analysis report with two scores and written suggestions" loading="lazy" decoding="async">
+              <span class="preview-action" aria-hidden="true">Enlarge <span class="expand-icon"></span></span>
+            </a>
+          </figure>
+          <div class="project-body">
+            <h3 id="resume-project">Resume Analyzer</h3>
+            <p>Reviews resumes and suggests improvements using Spring Boot and Gemini. The preview uses sample data.</p>
+            <a class="text-link" href="https://github.com/BondilAdithyaSingh/Resume_analyzer" aria-label="View Resume Analyzer source">View source</a>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
@@ -280,54 +336,6 @@
         <article class="card">
           <h3>Testing, security &amp; tools</h3>
           <ul class="tags"><li>Playwright</li><li>Vitest</li><li>Postman</li><li>RBAC</li><li>JWT</li><li>OAuth2</li><li>ZITADEL</li><li>Figma</li><li>OpenCV</li><li>YOLOv8</li><li>InsightFace</li><li>Claude</li><li>Codex</li></ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="work" aria-labelledby="work-title">
-      <header class="section-head">
-        <h2 id="work-title">Projects</h2>
-      </header>
-      <div class="project-grid">
-        <article class="project project-featured" aria-labelledby="statusrook-project">
-          <div class="project-body">
-            <h3 id="statusrook-project">StatusRook</h3>
-            <p>Monitors websites and APIs, tracks uptime and response times, and emails teams when endpoints go down. Teams can publish status pages for customers.</p>
-            <ul class="tags" aria-label="Technology stack"><li>TypeScript</li><li>Next.js</li><li>NestJS</li><li>PostgreSQL</li><li>Prisma</li><li>BullMQ</li><li>Vercel</li></ul>
-            <a class="button button-primary" href="https://statusrook.vercel.app/">Visit StatusRook</a>
-          </div>
-          <figure class="project-preview">
-            <a class="preview-link" href="./statusrook-preview.jpg" aria-label="Enlarge StatusRook screenshot">
-              <img class="project-image" src="./statusrook-preview.jpg" width="1280" height="720" alt="StatusRook’s public sign-in screen with a website and API monitoring overview" loading="lazy" decoding="async">
-              <span class="preview-action" aria-hidden="true">Enlarge <span class="expand-icon"></span></span>
-            </a>
-          </figure>
-        </article>
-        <article class="project" aria-labelledby="food-project">
-          <figure class="project-preview">
-            <a class="preview-link" href="./food-management-preview.webp" aria-label="Enlarge Food Management Platform screenshot">
-              <img class="project-image" src="./food-management-preview.webp" width="1100" height="619" alt="Food catalog with dish photos, prices, and order buttons" loading="lazy" decoding="async">
-              <span class="preview-action" aria-hidden="true">Enlarge <span class="expand-icon"></span></span>
-            </a>
-          </figure>
-          <div class="project-body">
-            <h3 id="food-project">Food Management Platform</h3>
-            <p>Manages customers, inventory, and orders using Spring Boot, Thymeleaf, and MySQL.</p>
-            <a class="text-link" href="https://github.com/BondilAdithyaSingh/Food_Management_website" aria-label="View Food Management Platform source">View source</a>
-          </div>
-        </article>
-        <article class="project" aria-labelledby="resume-project">
-          <figure class="project-preview">
-            <a class="preview-link" href="./resume-analyzer-preview.webp" aria-label="Enlarge Resume Analyzer screenshot">
-              <img class="project-image" src="./resume-analyzer-preview.webp" width="1100" height="619" alt="Resume analysis report with two scores and written suggestions" loading="lazy" decoding="async">
-              <span class="preview-action" aria-hidden="true">Enlarge <span class="expand-icon"></span></span>
-            </a>
-          </figure>
-          <div class="project-body">
-            <h3 id="resume-project">Resume Analyzer</h3>
-            <p>Reviews resumes and suggests improvements using Spring Boot and Gemini. The preview uses sample data.</p>
-            <a class="text-link" href="https://github.com/BondilAdithyaSingh/Resume_analyzer" aria-label="View Resume Analyzer source">View source</a>
-          </div>
         </article>
       </div>
     </section>

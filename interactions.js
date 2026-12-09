@@ -114,3 +114,39 @@ if (navigator.clipboard?.writeText) {
     }
   });
 }
+
+const gallery = document.querySelector(".gallery");
+const railControls = document.querySelector(".rail-controls");
+const back = railControls.querySelector('[data-direction="back"]');
+const next = railControls.querySelector('[data-direction="next"]');
+const galleryCards = [...gallery.querySelectorAll(".project")];
+
+function cardStops() {
+  const firstLeft = galleryCards[0].offsetLeft;
+  const end = gallery.scrollWidth - gallery.clientWidth;
+  const positions = galleryCards.map((card) => Math.min(end, card.offsetLeft - firstLeft));
+  return [...new Set(positions)];
+}
+
+function updateRailControls() {
+  back.disabled = gallery.scrollLeft <= 2;
+  next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
+}
+
+function stepGallery(forward) {
+  const stops = cardStops();
+  const current = gallery.scrollLeft;
+  const destination = forward
+    ? stops.find((stop) => stop > current + 2)
+    : stops.findLast((stop) => stop < current - 2);
+  if (destination !== undefined) {
+    gallery.scrollTo({ left: destination, behavior: reducedMotion.matches ? "instant" : "smooth" });
+  }
+}
+
+back.addEventListener("click", () => stepGallery(false));
+next.addEventListener("click", () => stepGallery(true));
+gallery.addEventListener("scroll", updateRailControls, { passive: true });
+window.addEventListener("resize", updateRailControls);
+railControls.hidden = false;
+updateRailControls();
